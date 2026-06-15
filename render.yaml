@@ -14,8 +14,9 @@ services:
         value: utf-8
 
   # React Static Frontend
-  - type: static
+  - type: web
     name: legendstalks-frontend
+    runtime: static
     rootDir: frontend
     buildCommand: npm install && npm run build
     staticPublishPath: dist
