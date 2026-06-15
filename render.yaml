@@ -1,0 +1,28 @@
+# render.yaml
+services:
+  # Python Flask Backend Web Service
+  - type: web
+    name: legendstalks-backend
+    env: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false # User will provide this in the Render dashboard
+      - key: PYTHONIOENCODING
+        value: utf-8
+
+  # React Static Frontend
+  - type: web
+    name: legendstalks-frontend
+    env: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    publishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          name: legendstalks-backend
+          type: web
+          property: host
